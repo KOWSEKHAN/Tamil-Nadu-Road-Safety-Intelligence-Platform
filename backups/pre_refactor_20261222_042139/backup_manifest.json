@@ -1,0 +1,46 @@
+{
+  "backup_timestamp": "2026-12-21T22:51:39.614Z",
+  "backup_directory": "C:\\Users\\ELCOT\\Desktop\\Road-Safety-Intelligence\\backups\\pre_refactor_20261222_042139",
+  "files": [
+    {
+      "source": "backend/data/road_safety.db",
+      "backup": "database/road_safety.db",
+      "size_bytes": 172032,
+      "sha256": "fae34f35dcf3418b2a1b3fd74f97efeb51ace59032b5caa995d8df95a3d92445"
+    },
+    {
+      "source": "frontend/src/data/districtData.js",
+      "backup": "synthetic_data/districtData.js",
+      "size_bytes": 3280,
+      "sha256": "ce2667c4cc6a81e42132e5c41a3f001511f363bdaddcd64462eea10dcc8fd013"
+    },
+    {
+      "source": "frontend/src/services/accidentDataService.js",
+      "backup": "synthetic_data/accidentDataService.js",
+      "size_bytes": 6521,
+      "sha256": "c63e675892ab66b323742ac33855b1793337b04009d54b53d3c50f9bc82ee769"
+    },
+    {
+      "source": "backend/src/db/schema.js",
+      "backup": "configuration/schema.js",
+      "size_bytes": 8051,
+      "sha256": "53da81809102b6fce60676d9a1221d822abe2d31b54e982c7e162dcb36ccf752"
+    }
+  ],
+  "verified_table_counts": {
+    "accident_hotspots": 1,
+    "accident_records": 3,
+    "administrative_audit_logs": 6,
+    "cities": 2,
+    "data_sources": 0,
+    "dataset_imports": 1,
+    "environmental_conditions": 0,
+    "road_segments": 0,
+    "roles": 4,
+    "safety_interventions": 0,
+    "traffic_exposure": 0,
+    "user_city_permissions": 1,
+    "users": 2,
+    "vehicle_information": 0
+  }
+}

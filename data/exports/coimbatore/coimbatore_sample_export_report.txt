@@ -1,0 +1,9 @@
+Coimbatore Sample Accident Export Report
+Export Timestamp: 2026-12-24T07:23:51.509Z
+Source Database: C:\Users\ELCOT\Desktop\Road-Safety-Intelligence\backups\pre_refactor_20261222_042139\database\road_safety.db
+City Filter: Coimbatore (f9de0e52-a915-4b9c-a278-c66af5087e33)
+Exported Records: 3
+Columns Exported: 28
+Records with Valid Coordinates: 3
+Provenance Classification: Synthetic/test records recovered from pre-refactor backup (NOT official government statistics).
+Cross-city Confirmation: Only records matching Coimbatore city_id were included.
