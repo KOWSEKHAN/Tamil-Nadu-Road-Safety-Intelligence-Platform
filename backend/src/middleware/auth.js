@@ -1,8 +1,8 @@
 import jwt from 'jsonwebtoken';
 import { config } from '../config/env.js';
-import { getDb } from '../db/database.js';
+import { queryOne } from '../db/libsqlAdapter.js';
 
-export function authenticateToken(req, res, next) {
+export async function authenticateToken(req, res, next) {
   const authHeader = req.headers.authorization;
   const token = authHeader && authHeader.startsWith('Bearer ') ? authHeader.slice(7) : null;
 
@@ -12,10 +12,10 @@ export function authenticateToken(req, res, next) {
 
   try {
     const payload = jwt.verify(token, config.jwtSecret);
-    const db = getDb();
-    const user = db
-      .prepare('SELECT user_id, full_name, email, role_id, is_active FROM users WHERE user_id = ?')
-      .get(payload.user_id);
+    const user = await queryOne(
+      'SELECT user_id, full_name, email, role_id, is_active FROM users WHERE user_id = ?',
+      [payload.user_id]
+    );
 
     if (!user || !user.is_active) {
       return res.status(401).json({ error: 'Account is inactive or not found' });
@@ -41,7 +41,7 @@ export function requireRole(...allowedRoles) {
 }
 
 export function requireCityAccess(permissionField = 'can_view') {
-  return (req, res, next) => {
+  return async (req, res, next) => {
     if (!req.user) {
       return res.status(401).json({ error: 'Authentication required' });
     }
@@ -53,14 +53,18 @@ export function requireCityAccess(permissionField = 'can_view') {
       return res.status(400).json({ error: 'city_id is required for city-level access check' });
     }
 
-    const db = getDb();
-    const perm = db
-      .prepare('SELECT can_view, can_edit, can_publish FROM user_city_permissions WHERE user_id = ? AND city_id = ?')
-      .get(req.user.user_id, cityId);
+    try {
+      const perm = await queryOne(
+        'SELECT can_view, can_edit, can_publish FROM user_city_permissions WHERE user_id = ? AND city_id = ?',
+        [req.user.user_id, cityId]
+      );
 
-    if (!perm || !perm[permissionField]) {
-      return res.status(403).json({ error: 'You do not have permission for this city' });
+      if (!perm || !perm[permissionField]) {
+        return res.status(403).json({ error: 'You do not have permission for this city' });
+      }
+      next();
+    } catch (err) {
+      next(err);
     }
-    next();
   };
 }
