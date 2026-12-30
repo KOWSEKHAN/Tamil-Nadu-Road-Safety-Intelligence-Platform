@@ -12,6 +12,15 @@ let clientInstance = null;
 export function getLibsqlClient(customUrl = null) {
   if (clientInstance && !customUrl) return clientInstance;
 
+  const isProd = process.env.NODE_ENV === 'production';
+  if (!customUrl && isProd) {
+    if (!config.tursoDatabaseUrl || !config.tursoAuthToken) {
+      throw new Error(
+        'Production requires TURSO_DATABASE_URL and TURSO_AUTH_TOKEN. Refusing to fall back to local SQLite.'
+      );
+    }
+  }
+
   const url =
     customUrl ||
     config.tursoDatabaseUrl ||
@@ -25,6 +34,11 @@ export function getLibsqlClient(customUrl = null) {
   const client = createClient(options);
   if (!customUrl) clientInstance = client;
   return client;
+}
+
+export async function verifyDatabaseConnection(client = getLibsqlClient()) {
+  const res = await client.execute('SELECT 1 AS connection_test');
+  return res.rows[0]?.connection_test === 1;
 }
 
 export async function queryOne(sql, args = [], client = getLibsqlClient()) {
