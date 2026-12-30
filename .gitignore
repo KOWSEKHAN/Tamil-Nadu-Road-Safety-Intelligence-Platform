@@ -6,3 +6,4 @@ node_modules/
 uploads/
 dist/
 data/exports/admin_city_credentials.csv
+deployment-backups/

@@ -1,4 +1,5 @@
-const API_BASE = '/api/v1';
+const RAW_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+const API_BASE = RAW_BASE ? `${RAW_BASE}/api/v1` : '/api/v1';
 
 function getToken() {
   return localStorage.getItem('rsi_token');
